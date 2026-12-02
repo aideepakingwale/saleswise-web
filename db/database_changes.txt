@@ -1,0 +1,617 @@
+date: 11 April 2018
+
+//table for create company
+1. CREATE TABLE `lw_company` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `company_name` varchar(300) NOT NULL,
+ `email` varchar(100) DEFAULT NULL,
+ `mobile` varchar(15) DEFAULT NULL,
+ `address` varchar(300) DEFAULT NULL,
+ `city` varchar(100) DEFAULT NULL,
+ `state` varchar(100) DEFAULT NULL,
+ `pincode` varchar(10) DEFAULT NULL,
+ `status` enum('active','inactive') NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1
+
+
+//create table for users
+2.CREATE TABLE `lw_users` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `company_id` int(11) NOT NULL,
+ `username` varchar(255) NOT NULL,
+ `password` varchar(255) NOT NULL,
+ `fname` varchar(100) NOT NULL,
+ `lname` varchar(100) NOT NULL,
+ `email` varchar(100) DEFAULT NULL,
+ `mobile` varchar(100) NOT NULL,
+ `status` enum('active','inactive') NOT NULL,
+ `dob` date DEFAULT NULL,
+ `address` varchar(400) NOT NULL,
+ `city` varchar(50) DEFAULT NULL,
+ `state` varchar(50) DEFAULT NULL,
+ `aadhar_no` varchar(20) NOT NULL,
+ `pan_no` varchar(10) NOT NULL,
+ `usertype` enum('super admin','customer admin','sales person') NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=latin1
+
+// create table for products
+3. CREATE TABLE `lw_products` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `company_id` int(11) NOT NULL,
+ `code` varchar(50) DEFAULT NULL,
+ `name` char(255) NOT NULL,
+ `unit` int(11) DEFAULT NULL,
+ `cost` decimal(25,4) DEFAULT NULL,
+ `price` decimal(25,4) NOT NULL,
+ `alert_quantity` decimal(15,4) DEFAULT '20.0000',
+ `image` varchar(255) DEFAULT 'no_image.png',
+ `category_id` int(11) NOT NULL,
+ `subcategory_id` int(11) DEFAULT NULL,
+ `cf1` varchar(255) DEFAULT NULL,
+ `cf2` varchar(255) DEFAULT NULL,
+ `cf3` varchar(255) DEFAULT NULL,
+ `cf4` varchar(255) DEFAULT NULL,
+ `cf5` varchar(255) DEFAULT NULL,
+ `cf6` varchar(255) DEFAULT NULL,
+ `quantity` decimal(15,4) DEFAULT '0.0000',
+ `tax_rate` int(11) DEFAULT NULL,
+ `track_quantity` tinyint(1) DEFAULT '1',
+ `details` varchar(1000) DEFAULT NULL,
+ `warehouse` int(11) DEFAULT NULL,
+ `barcode_symbology` varchar(55) NOT NULL DEFAULT 'code128',
+ `file` varchar(100) DEFAULT NULL,
+ `product_details` text,
+ `tax_method` tinyint(1) DEFAULT '0',
+ `type` varchar(55) NOT NULL DEFAULT 'standard',
+ `supplier1` int(11) DEFAULT NULL,
+ `supplier1price` decimal(25,4) DEFAULT NULL,
+ `supplier2` int(11) DEFAULT NULL,
+ `supplier2price` decimal(25,4) DEFAULT NULL,
+ `supplier3` int(11) DEFAULT NULL,
+ `supplier3price` decimal(25,4) DEFAULT NULL,
+ `supplier4` int(11) DEFAULT NULL,
+ `supplier4price` decimal(25,4) DEFAULT NULL,
+ `supplier5` int(11) DEFAULT NULL,
+ `supplier5price` decimal(25,4) DEFAULT NULL,
+ `promotion` tinyint(1) DEFAULT '0',
+ `promo_price` decimal(25,4) DEFAULT NULL,
+ `start_date` date DEFAULT NULL,
+ `end_date` date DEFAULT NULL,
+ `supplier1_part_no` varchar(50) DEFAULT NULL,
+ `supplier2_part_no` varchar(50) DEFAULT NULL,
+ `supplier3_part_no` varchar(50) DEFAULT NULL,
+ `supplier4_part_no` varchar(50) DEFAULT NULL,
+ `supplier5_part_no` varchar(50) DEFAULT NULL,
+ `sale_unit` int(11) DEFAULT NULL,
+ `purchase_unit` int(11) DEFAULT NULL,
+ `brand` int(11) DEFAULT NULL,
+ `slug` varchar(55) DEFAULT NULL,
+ `featured` tinyint(1) DEFAULT NULL,
+ `weight` decimal(10,4) DEFAULT NULL,
+ `mrp` float(15,2) DEFAULT NULL,
+ `gst_rate` float(5,2) NOT NULL,
+ `gst_name` text NOT NULL,
+ `gst_code` varchar(100) NOT NULL,
+ `cess` decimal(15,2) NOT NULL DEFAULT '0.00',
+ `price2` decimal(25,4) DEFAULT NULL,
+ `price3` decimal(25,4) DEFAULT NULL,
+ `price4` decimal(25,4) NOT NULL,
+ `price5` decimal(25,4) NOT NULL,
+ `product_group_id` int(11) NOT NULL DEFAULT '0',
+ `manufacturer` int(11) DEFAULT NULL,
+ `mrp2` float(15,2) DEFAULT NULL,
+ `mrp3` float(15,2) DEFAULT NULL,
+ `promo_mrp` float(15,2) DEFAULT NULL,
+ `item_code` int(11) NOT NULL,
+ `status` varchar(10) DEFAULT NULL,
+ `bsp` decimal(15,2) DEFAULT NULL,
+ `hide` tinyint(1) NOT NULL DEFAULT '0',
+ `views` tinyint(4) NOT NULL DEFAULT '1',
+ PRIMARY KEY (`id`),
+ UNIQUE KEY `code` (`code`),
+ KEY `category_id` (`category_id`),
+ KEY `id` (`id`),
+ KEY `id_2` (`id`),
+ KEY `category_id_2` (`category_id`),
+ KEY `unit` (`unit`),
+ KEY `brand` (`brand`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8
+
+
+// create table for brands
+
+CREATE TABLE `lw_brands` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `code` varchar(20) DEFAULT NULL,
+ `name` varchar(50) DEFAULT NULL,
+ `image` varchar(50) DEFAULT NULL,
+ `slug` varchar(55) DEFAULT NULL,
+ `manufacturer_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+ KEY `name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=422 DEFAULT CHARSET=utf8
+
+
+// create table for categories
+
+CREATE TABLE `lw_categories` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `code` varchar(55) NOT NULL,
+ `name` varchar(55) NOT NULL,
+ `image` varchar(55) DEFAULT NULL,
+ `parent_id` int(11) DEFAULT NULL,
+ `slug` varchar(55) DEFAULT NULL,
+ PRIMARY KEY (`id`),
+ KEY `id` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=68 DEFAULT CHARSET=utf8
+
+
+// create table for manufacturers
+
+CREATE TABLE `lw_manufacturer` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `name` varchar(255) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=190 DEFAULT CHARSET=latin1
+
+
+//create table for units
+
+CREATE TABLE `lw_units` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `code` varchar(10) NOT NULL,
+ `name` varchar(55) NOT NULL,
+ `base_unit` int(11) DEFAULT NULL,
+ `operator` varchar(1) DEFAULT NULL,
+ `unit_value` varchar(55) DEFAULT NULL,
+ `operation_value` varchar(55) DEFAULT NULL,
+ PRIMARY KEY (`id`),
+ KEY `base_unit` (`base_unit`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8
+
+
+// create table for product groups
+
+CREATE TABLE `lw_product_groups` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `category_id` int(11) NOT NULL,
+ `subcategory_id` int(11) NOT NULL DEFAULT '0',
+ `group_name` varchar(255) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=250 DEFAULT CHARSET=latin1
+
+// create table for customer group
+
+CREATE TABLE `lw_customer_groups` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `name` varchar(100) NOT NULL,
+ `percent` int(11) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8
+
+//create table for gst goods rate
+CREATE TABLE `lw_gst_goods_rates` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `hsn_code` varchar(100) NOT NULL,
+ `hsn_code_4_digit` varchar(10) NOT NULL,
+ `name_of_commodity` varchar(255) NOT NULL,
+ `chapter_no` varchar(5) NOT NULL,
+ `sch` varchar(5) NOT NULL,
+ `gst_rate` varchar(10) NOT NULL,
+ `plain_hsn_code` varchar(20) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8920 DEFAULT CHARSET=latin1
+
+// create table for gst services rates
+
+CREATE TABLE `lw_gst_services_rates` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `section_code` tinyint(4) NOT NULL,
+ `section_name` varchar(255) NOT NULL,
+ `heading_code` varchar(10) NOT NULL,
+ `heading_name` varchar(255) NOT NULL,
+ `group_code` varchar(10) NOT NULL,
+ `group_name` varchar(255) NOT NULL,
+ `sac_code` varchar(10) NOT NULL,
+ `description` text NOT NULL,
+ `gst_rate` varchar(10) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=577 DEFAULT CHARSET=latin1
+
+ALTER TABLE `lw_units` ADD `company_id` INT NOT NULL AFTER `operation_value`;
+ALTER TABLE `lw_product_groups` ADD `company_id` INT NOT NULL AFTER `group_name`;
+ALTER TABLE `lw_products` CHANGE `gst_code` `gst_code` VARCHAR(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL;
+ALTER TABLE `lw_products` CHANGE `gst_name` `gst_name` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL;
+
+ALTER TABLE `lw_customers` ADD `latitude` DECIMAL(25,4) NOT NULL AFTER `membership_id`, ADD `longitude` DECIMAL(25,4) NOT NULL AFTER `latitude`;
+
+ALTER TABLE `lw_products` ADD `cgst_rate` FLOAT(5,2) NULL DEFAULT NULL AFTER `views`, ADD `sgst_rate` FLOAT(5,2) NULL DEFAULT NULL AFTER `cgst_rate`, ADD `igst_rate` FLOAT(5,2) NULL DEFAULT NULL AFTER `sgst_rate`, ADD `cgst_amt` FLOAT(15,2) NULL DEFAULT NULL AFTER `igst_rate`, ADD `sgst_amt` FLOAT(15,2) NULL DEFAULT NULL AFTER `cgst_amt`, ADD `igst_amt` FLOAT(15,2) NULL DEFAULT NULL AFTER `sgst_amt`, ADD `cess_amt` FLOAT(15,2) NULL DEFAULT NULL AFTER `igst_amt`;
+
+CREATE TABLE `lw_salesman_locations` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `salesman_id` int(11) NOT NULL,
+ `route_date` varchar(255) NOT NULL,
+ `route_info` longtext NOT NULL,
+ PRIMARY KEY (`id`),
+ KEY `salesman_id` (`salesman_id`),
+ CONSTRAINT `lw_salesman_locations_ibfk_1` FOREIGN KEY (`salesman_id`) REFERENCES `lw_users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1
+
+// 29-05-2018
+ALTER TABLE `lw_sales` ADD `company_id` INT NOT NULL AFTER `cess_total`;
+
+CREATE TABLE `lw_payments` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+ `sale_id` int(11) DEFAULT NULL,
+ `return_id` int(11) DEFAULT NULL,
+ `reference_no` varchar(50) DEFAULT NULL,
+ `transaction_id` varchar(50) DEFAULT NULL,
+ `paid_by` varchar(20) DEFAULT NULL,
+ `cheque_no` varchar(20) DEFAULT NULL,
+ `cc_no` varchar(20) DEFAULT NULL,
+ `cc_holder` varchar(25) DEFAULT NULL,
+ `cc_month` varchar(2) DEFAULT NULL,
+ `cc_year` varchar(4) DEFAULT NULL,
+ `cc_type` varchar(20) DEFAULT NULL,
+ `amount` decimal(25,4) NOT NULL,
+ `currency` varchar(3) DEFAULT NULL,
+ `created_by` int(11) DEFAULT NULL,
+ `attachment` varchar(55) DEFAULT NULL,
+ `type` varchar(20) DEFAULT NULL,
+ `note` varchar(1000) DEFAULT NULL,
+ `pos_paid` decimal(25,4) DEFAULT '0.0000',
+ `pos_balance` decimal(25,4) DEFAULT '0.0000',
+ `approval_code` varchar(50) DEFAULT NULL,
+ `company_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8
+
+//14/6/2018
+ALTER TABLE `lw_company` ADD `gst_number` VARCHAR(20) NULL AFTER `company_name`, ADD `fssai_number` VARCHAR(20) NULL AFTER `gst_number`;
+ALTER TABLE `lw_products` ADD `npcase` INT(11) NULL AFTER `cess_amt`;
+
+
+//16/6/2018
+ALTER TABLE `lw_company` ADD `state_id` INT(11) NOT NULL AFTER `status`;
+
+//15/06/18
+CREATE TABLE `lw_salesman_current_location` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `salesman_id` int(11) DEFAULT NULL,
+ `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ `latitude` double DEFAULT NULL,
+ `longitude` double DEFAULT NULL,
+ PRIMARY KEY (`id`),
+ KEY `salesman_id` (`salesman_id`),
+ CONSTRAINT `lw_salesman_current_location_ibfk_1` FOREIGN KEY (`salesman_id`) REFERENCES `lw_users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1
+
+//19/6/2018
+ALTER TABLE `lw_customers` CHANGE `latitude` `latitude` VARCHAR(255) NOT NULL;
+ALTER TABLE `lw_customers` CHANGE `longitude` `longitude` VARCHAR(255) NOT NULL;
+
+//20/6/2018
+ALTER TABLE `lw_products` ADD `unit_price` DECIMAL(25,4) NULL AFTER `cess_amt`, ADD `dozen_price` DECIMAL(25,4) NULL AFTER `unit_price`, ADD `case_size` INT(11) NULL AFTER `dozen_price`, ADD `case_price` DECIMAL(25,4) NULL AFTER `case_size`;
+ALTER TABLE `lw_sales` ADD `status` ENUM('0','1') NOT NULL DEFAULT '0' AFTER `company_id`;
+
+//26/6/2018
+DROP TABLE IF EXISTS `lw_bit`;
+CREATE TABLE IF NOT EXISTS `lw_bit` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `city` varchar(255) NOT NULL,
+  `bit` varchar(255) NOT NULL,
+  `company_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
+
+ALTER TABLE `lw_customers` ADD `fssai_no` VARCHAR(255) NOT NULL AFTER `longitude`;
+ALTER TABLE `lw_customers` ADD `business_name` VARCHAR(255) NOT NULL AFTER `fssai_no`;
+ALTER TABLE `lw_customers` ADD `bit_id` INT(11) NOT NULL AFTER `business_name`;
+
+//21/06/18
+ALTER TABLE lw_sale_items ADD items_unit DECIMAL(25,4) NULL AFTER unit_quantity;
+ALTER TABLE `lw_sale_items` CHANGE `items_unit` `items_unit` VARCHAR(55) NULL DEFAULT NULL;
+ALTER TABLE lw_sale_items ADD items_unit_size DECIMAL(25,4) NULL AFTER unit_quantity;
+
+//26/6/2018
+DROP TABLE IF EXISTS `lw_salesman_bit`;
+CREATE TABLE IF NOT EXISTS `lw_salesman_bit` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `salesperson_id` int(11) NOT NULL,
+  `bit` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
+
+//04/07/18
+ALTER TABLE `lw_salesman_current_location` ADD `status` ENUM('0','1') NOT NULL AFTER `longitude`;
+
+//4/7/18
+ALTER TABLE `lw_customer_groups`  DROP `percent`;
+ALTER TABLE `lw_customer_groups` ADD `company_id` INT(11) NOT NULL AFTER `name`;
+
+//06/7/18
+ALTER TABLE `lw_sale_items` ADD `prod_mrp` DECIMAL(24,2) NOT NULL AFTER `serial_no`;
+
+//01/008/18
+ALTER TABLE `lw_bit` ADD `distributor_email` VARCHAR(255) NOT NULL AFTER `bit`;
+
+//03/08/18
+ALTER TABLE `lw_sales`
+  DROP `warehouse_id`,
+  DROP `order_discount_id`,
+  DROP `due_date`,
+  DROP `created_by`,
+  DROP `updated_by`,
+  DROP `updated_at`,
+  DROP `return_id`,
+  DROP `attachment`,
+  DROP `return_sale_ref`,
+  DROP `sale_id`,
+  DROP `return_sale_total`,
+  DROP `rounding`,
+  DROP `api`,
+  DROP `shop`,
+  DROP `address_id`,
+  DROP `reserve_id`,
+  DROP `total_mrp`;
+
+ALTER TABLE `lw_sales` ADD `invoice_number` VARCHAR(255) NOT NULL AFTER `date`;
+
+ALTER TABLE `lw_sales` ADD `invoice_serial_no` VARCHAR(255) NOT NULL AFTER `date`;
+
+//3/8/2018
+DROP TABLE IF EXISTS `lw_plan`;
+CREATE TABLE IF NOT EXISTS `lw_plan` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `no_of_customer` int(11) NOT NULL,
+  `no_of_users` int(11) NOT NULL,
+  `no_of_products` int(11) NOT NULL,
+  `status` enum('active','inactive') NOT NULL,
+  `cost` varchar(25) NOT NULL,
+  `no_of_areas` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
+
+ALTER TABLE `lw_company` ADD `plan` INT(11) NOT NULL AFTER `state_id`;
+
+//03/08/18
+ALTER TABLE `lw_company` ADD `invoice_prefix` VARCHAR(255) NOT NULL AFTER `plan`;
+
+//8/8/2018
+ALTER TABLE `lw_company` ADD `longitude` VARCHAR(255) NOT NULL AFTER `invoice_prefix`, ADD `latitude` VARCHAR(255) NOT NULL AFTER `longitude`;
+
+//16/8/2018
+INSERT INTO `lw_users`(`id`, `company_id`, `username`, `password`, `fname`, `lname`, `email`, `mobile`, `status`, `dob`, `address`, `city`, `state`, `aadhar_no`, `pan_no`, `usertype`) VALUES (2, 0, 'admin', '0192023a7bbd73250516f069df18b500', 'admin', 'admin', 'logicowise@gmail.com', '9876543210', 'active', NULL, 'Pune', 'Pune', NULL, '', '', 'super admin')
+
+//23/08/2018
+ALTER TABLE `lw_users` ADD `last_login` DATETIME NOT NULL AFTER `usertype`;
+
+ALTER TABLE `lw_users` ADD `login_status` INT NOT NULL AFTER `last_login`;     //// 0 for 'not logged ' // and 1 for 'logged in'
+
+//27/08/2018
+ALTER TABLE `lw_sales` CHANGE `invoice_serial_no` `invoice_serial_no` INT(11) NOT NULL;
+
+//29/08/2018
+ALTER TABLE `lw_salesman_locations` ADD `startLat` DOUBLE NOT NULL AFTER `route_info`;
+ALTER TABLE `lw_salesman_locations` ADD `startLng` DOUBLE NOT NULL AFTER `startLat`;
+ALTER TABLE `lw_salesman_locations` ADD `lastLat` DOUBLE NOT NULL AFTER `startLng`;
+ALTER TABLE `lw_salesman_locations` ADD `lastLng` DOUBLE NOT NULL AFTER `lastLat`;
+
+03/08/2018
+ALTER TABLE `lw_sale_items` ADD `tax_method` TINYINT(1) NOT NULL AFTER `cess_rate`;
+ALTER TABLE `lw_salesman_locations` ADD `start_time` DATETIME NOT NULL AFTER `route_date`;
+
+
+//06/08/2018
+ALTER TABLE `lw_salesman_locations` ADD `start_address` VARCHAR(255) NOT NULL AFTER `lastLng`;
+ALTER TABLE `lw_salesman_locations` ADD `end_address` VARCHAR(255) NOT NULL AFTER `start_address`;
+
+ALTER TABLE `lw_salesman_locations`
+  DROP `startLat`,
+  DROP `startLng`,
+  DROP `lastLat`,
+  DROP `lastLng`;
+
+//19/9/2018
+ALTER TABLE `lw_company` ADD `invoice_footer` VARCHAR(255) NULL AFTER `latitude`, ADD `payment_footer` VARCHAR(255) NULL AFTER `invoice_footer`;
+ALTER TABLE `lw_company` ADD `attachment` VARCHAR(55) NULL AFTER `payment_footer`;
+
+
+//19/09/2018
+CREATE TABLE `lw_salesman_daily_expenses` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `salesman_id` int(11) NOT NULL,
+ `lat` double NOT NULL,
+ `lng` double NOT NULL,
+ `note` VARCHAR(255) NOT NULL,
+ `attchment` VARCHAR(255) NOT NULL,
+ `company_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=latin1
+
+ALTER TABLE `lw_salesman_daily_expenses` ADD `amount` DOUBLE NOT NULL AFTER `lng`;
+ALTER TABLE `lw_salesman_daily_expenses` ADD `date` TIMESTAMP NOT NULL AFTER `id`;
+
+//20/9/2018
+ALTER TABLE `lw_company` CHANGE `invoice_footer` `invoice_footer` VARCHAR(1000) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL;
+ALTER TABLE `lw_company` CHANGE `payment_footer` `payment_footer` VARCHAR(1000) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL;
+
+
+//21/9/2018
+DROP TABLE IF EXISTS `lw_expense_categories`;
+CREATE TABLE IF NOT EXISTS `lw_expense_categories` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `code` varchar(55) DEFAULT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+
+//21/9/2018
+DROP TABLE IF EXISTS `lw_free_sample_products`;
+CREATE TABLE IF NOT EXISTS `lw_free_sample_products` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) DEFAULT NULL,
+  `unit_id` int(11) DEFAULT NULL,
+  `category` enum('Marketing','Free Sample') NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `image` varchar(55) DEFAULT NULL,
+  `company_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+
+DROP TABLE IF EXISTS `lw_stock`;
+CREATE TABLE IF NOT EXISTS `lw_stock` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `date` date DEFAULT NULL,
+  `salesman_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `quantity` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+
+//21/09/2018
+ALTER TABLE `lw_salesman_daily_expenses` ADD `expense_cat_id` INT(11) NOT NULL AFTER `salesman_id`;
+
+//22/09/18
+CREATE TABLE `lw_stock_distribution` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `date` date DEFAULT NULL,
+ `salesman_id` int(11) DEFAULT NULL,
+ `material_id` int(11) DEFAULT NULL,
+ `quantity` int(11) DEFAULT NULL,
+ `customer_id` int(11) DEFAULT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=latin1
+
+ALTER TABLE `lw_stock_distribution` CHANGE `date` `date` TIMESTAMP on update CURRENT_TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP;
+
+//22/9/2018
+ALTER TABLE `lw_stock` ADD `company_id` INT(11) NOT NULL AFTER `quantity`;
+ALTER TABLE `lw_stock` ADD `product_name` VARCHAR(255) NOT NULL AFTER `product_id`;
+
+//25/9/2018
+ALTER TABLE `lw_company` ADD `logo` VARCHAR(55) NULL AFTER `attachment`;
+
+//26/9/2018
+ALTER TABLE `lw_salesman_daily_expenses` ADD `status` ENUM('0','1') NOT NULL AFTER `company_id`;
+
+//27/9/2018
+ALTER TABLE `lw_products` ADD `last_updated_date` DATETIME NULL AFTER `npcase`, ADD `updated_by` INT(11) NULL AFTER `last_updated_date`;
+ALTER TABLE `lw_customers` ADD `last_updated_date` DATETIME NULL AFTER `bit_id`, ADD `updated_by` INT(11) NULL AFTER `last_updated_date`;
+
+//04/10/2018
+ALTER TABLE `lw_salesman_locations` ADD `distance` DOUBLE(25,2) NOT NULL AFTER `end_address`;
+
+//6/10/2018
+CREATE VIEW `lw_stock_dist_view` AS SELECT `salesman_id`,`product_id` as pid, SUM(`quantity`) AS qty,SUM(`quantity`) AS inqty,'0' as outqty,'IN' as type, usr.company_id FROM `lw_stock` as st, lw_users as usr WHERE usr.id = st.salesman_id   group by product_id union all SELECT `salesman_id`, `material_id` as pid , (-1 * SUM(`quantity`)) AS qty , '0' AS inqty,SUM(`quantity`) as outqty,'OUT'as type, usr.company_id FROM `lw_stock_distribution` as sd, lw_users as usr WHERE usr.id = sd.salesman_id group by material_id;
+
+//9/10/2018
+ALTER TABLE `lw_salesman_daily_expenses` CHANGE `status` `status` VARCHAR(11) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL;
+ALTER TABLE `lw_salesman_daily_expenses` ADD `reason` VARCHAR(255) NULL AFTER `status`;
+
+
+//24/10/2018
+ALTER TABLE `lw_users` ADD `as_delivery_person` ENUM('0','1') NOT NULL ;
+
+//25/10/2018
+CREATE TABLE IF NOT EXISTS `lw_delivery_person` (
+`id` int(11) NOT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `dob` date NOT NULL,
+  `mobile` varchar(100) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `address` varchar(100) NOT NULL,
+  `city` varchar(100) NOT NULL,
+  `state` int(11) NOT NULL,
+  `aadhar_no` varchar(50) NOT NULL,
+  `pan_no` varchar(50) NOT NULL,
+  `company_id` int(11) NOT NULL
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+
+ALTER TABLE `lw_sales` CHANGE `status` `status` ENUM('0','1','2','3','4') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '0';
+
+//26/10/2018
+change in upper updated query
+ALTER TABLE `lw_sales` CHANGE `status` `status` ENUM('0','1','2','3','4') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '0' COMMENT '0-placed/pending, 1-delivered, 2-confirm, 3-ready to dispatch, 4-cancel';
+ALTER TABLE `lw_users` CHANGE `usertype` `usertype` ENUM('super admin','customer admin','sales person','delivery person') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
+
+CREATE TABLE `lw_assigned_invoices_info` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `date` date NOT NULL,
+ `delivery_person_id` int(11) NOT NULL,
+ `invoice_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=latin1
+
+//27/10/2018
+DROP TABLE IF EXISTS `lw_audit_table`;
+CREATE TABLE IF NOT EXISTS `lw_audit_table`(
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `user_id` int(11) DEFAULT NULL,
+ `company_id` int(11) DEFAULT NULL,
+ `date` datetime DEFAULT NULL,
+ `function` varchar(255) DEFAULT NULL,
+ `action` varchar(55) DEFAULT NULL,
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1
+
+//29/10/2018
+ALTER TABLE `lw_assigned_invoices_info` CHANGE `date` `date` DATETIME NOT NULL;
+
+
+//31/10/2021
+CREATE TABLE `lw_demo_requests` ( `id` INT NOT NULL AUTO_INCREMENT, `cname` VARCHAR(500) NOT NULL, `name` VARCHAR(500) NOT NULL, `email` VARCHAR(50), `mobile` VARCHAR(50) NOT NULL, `city` VARCHAR(50), PRIMARY KEY (`id`) );  
+
+ALTER TABLE `lw_demo_requests` ADD COLUMN `created_date` DATETIME NOT NULL AFTER `city`;
+
+//03/11/2021
+
+CREATE TABLE `lw_saleaman_target` (
+  `id` int(11) NOT NULL,
+  `salesman_id` int(11) NOT NULL,
+  `month_year` varchar(30) NOT NULL,
+  `set_target_kg` varchar(30) NOT NULL,
+  `set_target_amount` varchar(30) NOT NULL,
+  `achieved_target_kg` varchar(30) NOT NULL DEFAULT '0.00',
+  `achieved_target_amount` varchar(30) NOT NULL DEFAULT '0.00',
+  `company_id` int(11) NOT NULL,
+  `city_id` int(11) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+
+//05/11/2021
+CREATE TABLE `lw_cities` (
+  `id` int(11) NOT NULL,
+  `city` varchar(35) NOT NULL,
+  `company_id` int(11) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+ALTER TABLE `lw_cities`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+  ALTER TABLE `lw_saleaman_target` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT, ADD KEY(`id`); 
+
+
+  //15/11/2021
+  ALTER TABLE  `lw_company` ADD COLUMN `log_out_time` VARCHAR(20) NULL AFTER `no_of_areas`; 
+
+
+  //16/11/2021
+  CREATE TABLE `lw_salesman_store_displays` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `salesman_id` int(11) NOT NULL,
+  `customer_id` int(11) NOT NULL,
+  `lat` double NOT NULL,
+  `lng` double NOT NULL,
+  `note` longtext,
+  `attchment` longtext NOT NULL,
+  `company_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1

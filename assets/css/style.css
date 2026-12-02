@@ -1,0 +1,41 @@
+.seo-info {
+    color: orangered;
+    font-weight: 700;
+    font-size: 16px;
+    background: #e4e4e4;
+    padding: 15px;
+}
+
+.well{
+    border: 1px solid #ddd;
+    background-color: #f6f6f6;
+    box-shadow: none;
+    border-radius: 0px;
+    min-height: 20px;
+    padding: 19px;
+    margin-bottom: 20px;
+}
+.asterisk{
+    color: red;
+}
+/*
+label{
+    font-weight: normal;
+    margin-top: 5px;
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+label.checkbox {
+    margin-top: 5px;
+}
+.has-error label { color: #A94442; }
+.has-success label { color: #2b542c; }
+
+.col-xs-4{
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}*/

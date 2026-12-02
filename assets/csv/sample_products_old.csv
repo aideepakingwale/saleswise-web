@@ -1,0 +1,4 @@
+ITEM_CODE,ITEM_NAME,UOM,GST_TAX_PERC,CP,CURRENT_MRP,BARCODE,CAT,SUBCAT,GROUP,BRAND,MANUF,HSN,PER_UNIT_PRICE,PER_DOZEN_PRICE,PRODUCTS_IN_CASE,PER_CASE_PRICE,WEIGHT,GOODS_NAME,CESS,TAX_METHOD
+321,Marie Gold,Pics,5,10,10,B28679783051110,Biscuits,,,Parle G,Biscuit Man,7123000,10,9,120,8,o,Mushrooms and truffles,0.00,Inclusive
+1211,AMALA POWDER 100GM,Pics,5,40,40,B2866938789792,Powder,Amala Powder,ProductGroup1,Amala,Amala,12110000,27.71,332.52,10,277.1,0,Plants and parts of plants (including seeds and fruits),0.00,Exclusive
+910,AMCHOOR POWDER 50GM,Pics,5,30,40,B2814107993701,Powder,Amchoor Powder,ProductGroup1,Amchoor,Amchoor,9100000,27.71,332.52,10,277.1,0,Ginger other than fresh genger,0.00,Inclusive
